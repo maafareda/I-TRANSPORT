@@ -1,0 +1,165 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* ===== HEADER ===== */
+header {
+    background: #1e3a8a;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 {
+    font-size: 1.2rem;
+}
+
+header button {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+    padding: 0.4rem 1rem;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
+
+header button:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ===== CONTENU ===== */
+main {
+    padding: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+h2 {
+    color: #1e3a8a;
+    margin-bottom: 1rem;
+}
+
+/* ===== CARTES STATISTIQUES ===== */
+.stats {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.2rem;
+    border-radius: 0.7rem;
+    flex: 1;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1e3a8a;
+}
+
+.stat-card p {
+    color: #64748b;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+/* ===== FORMULAIRE RESERVATION ===== */
+.form-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 0.7rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.form-card h3 {
+    color: #1e3a8a;
+    margin-bottom: 1rem;
+}
+
+.form-row {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.form-row input {
+    flex: 1;
+    min-width: 140px;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+
+.form-card button {
+    margin-top: 1rem;
+    padding: 0.6rem 2rem;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.form-card button:hover {
+    background: #1e40af;
+}
+
+#formMsg {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* ===== TABLEAU ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 0.7rem;
+    overflow: hidden;
+}
+
+th, td {
+    border-bottom: 1px solid #e2e8f0;
+    padding: 0.7rem 1rem;
+    text-align: left;
+}
+
+th {
+    background: #e2e8f0;
+    color: #1e3a8a;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+/* ===== BADGES STATUT ===== */
+.badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 1rem;
+    font-size: 0.85rem;
+}
+
+.badge.confirmee  { background: #dcfce7; color: #166534; }
+.badge.en_attente { background: #fef9c3; color: #854d0e; }
+.badge.annulee    { background: #fee2e2; color: #991b1b; }
