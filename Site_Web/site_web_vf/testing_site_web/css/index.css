@@ -1,0 +1,68 @@
+/* ===== RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: system-ui, sans-serif;
+}
+
+/* ===== PAGE ===== */
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: #f1f5f9;
+}
+
+/* ===== BOITE DE CONNEXION ===== */
+.box {
+    background: white;
+    padding: 2rem;
+    border-radius: 1rem;
+    width: 360px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.box h1 {
+    color: #1e3a8a;
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+}
+
+/* ===== CHAMPS ===== */
+.box input,
+.box select {
+    display: block;
+    width: 100%;
+    margin: 0.5rem 0;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+}
+
+/* ===== BOUTON ===== */
+.box button {
+    width: 100%;
+    margin-top: 1rem;
+    padding: 0.7rem;
+    background: #1e3a8a;
+    color: white;
+    border: none;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.box button:hover {
+    background: #1e40af;
+}
+
+/* ===== MESSAGE ERREUR ===== */
+#msg {
+    margin-top: 0.8rem;
+    color: red;
+    font-size: 0.9rem;
+}
