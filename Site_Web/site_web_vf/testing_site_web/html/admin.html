@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - I-TRANSPORT</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+    <div class="sidebar">
+        <h2>🚌 I-TRANSPORT</h2>
+        <ul>
+            <li class="active" data-page="dashboard">📊 Dashboard</li>
+            <li data-page="reservations">📋 Réservations</li>
+            <li data-page="etudiants">🎓 Étudiants</li>
+            <li data-page="chauffeurs">🚗 Chauffeurs</li>
+        </ul>
+        <button onclick="location.href='../php/logout.php'">🔒 Déconnexion</button>
+    </div>
+
+    <div class="main">
+
+        <div id="page-dashboard">
+            <h2>📊 Dashboard</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <span id="nb_reservations">—</span>
+                    <p>Réservations totales</p>
+                </div>
+                <div class="stat-card orange">
+                    <span id="nb_attente">—</span>
+                    <p>En attente</p>
+                </div>
+                <div class="stat-card blue">
+                    <span id="nb_etudiants_stat">—</span>
+                    <p>Étudiants</p>
+                </div>
+                <div class="stat-card green">
+                    <span id="nb_chauffeurs_stat">—</span>
+                    <p>Chauffeurs</p>
+                </div>
+            </div>
+
+            <h3 class="section-title">📋 Toutes les réservations</h3>
+            <p id="msg-dashboard" class="msg"></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Étudiant</th><th>Départ</th><th>Destination</th>
+                        <th>Date</th><th>Heure</th><th>Statut</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="dashboard-reservations">
+                    <tr><td colspan="8" class="loading">Chargement...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="page-reservations" class="hidden">
+            <h2>📋 Gestion des réservations</h2>
+            <p id="msg-reservations" class="msg"></p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th><th>Étudiant</th><th>Départ</th><th>Destination</th>
+                        <th>Date</th><th>Heure</th><th>Statut</th><th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableau-reservations">
+                    <tr><td colspan="8" class="loading">Chargement...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="page-etudiants" class="hidden">
+            <h2>🎓 Gestion des étudiants</h2>
+            <div class="form-card">
+                <h3>➕ Ajouter un étudiant</h3>
+                <div class="form-row">
+                    <input type="text"     id="etd-prenom" placeholder="Prénom">
+                    <input type="text"     id="etd-nom"    placeholder="Nom">
+                    <input type="email"    id="etd-email"  placeholder="Email">
+                    <input type="password" id="etd-mp"     placeholder="Mot de passe">
+                </div>
+                <button onclick="ajouterEtudiant()">➕ Ajouter</button>
+                <p id="msg-etd" class="msg"></p>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>#</th><th>Prénom</th><th>Nom</th><th>Email</th><th>Action</th></tr>
+                </thead>
+                <tbody id="tableau-etudiants">
+                    <tr><td colspan="5" class="loading">Chargement...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="page-chauffeurs" class="hidden">
+            <h2>🚗 Gestion des chauffeurs</h2>
+            <div class="form-card">
+                <h3>➕ Ajouter un chauffeur</h3>
+                <div class="form-row">
+                    <input type="text"     id="chf-prenom" placeholder="Prénom">
+                    <input type="text"     id="chf-nom"    placeholder="Nom">
+                    <input type="email"    id="chf-email"  placeholder="Email">
+                    <input type="password" id="chf-mp"     placeholder="Mot de passe">
+                </div>
+                <button onclick="ajouterChauffeur()">➕ Ajouter</button>
+                <p id="msg-chf" class="msg"></p>
+            </div>
+            <table>
+                <thead>
+                    <tr><th>#</th><th>Prénom</th><th>Nom</th><th>Email</th><th>Action</th></tr>
+                </thead>
+                <tbody id="tableau-chauffeurs">
+                    <tr><td colspan="5" class="loading">Chargement...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>
