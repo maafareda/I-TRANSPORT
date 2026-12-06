@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>I-TRANSPORT - Connexion</title>
+    <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+    <div class="box">
+        <h1>🚌 I-TRANSPORT</h1>
+
+        <input type="email"    id="email"    placeholder="Email">
+        <input type="password" id="password" placeholder="Mot de passe">
+
+        <select id="role">
+            <option value="etudiant">Étudiant</option>
+            <option value="chauffeur">Chauffeur</option>
+            <option value="admin">Administrateur</option>
+        </select>
+
+        <button onclick="login()">Se connecter</button>
+
+        <p id="msg"></p>
+    </div>
+
+    <script src="../js/login.js"></script>
+</body>
+</html>
