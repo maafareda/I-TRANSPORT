@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Étudiant - I-TRANSPORT</title>
+    <link rel="stylesheet" href="../css/student.css">
+</head>
+<body>
+
+    <header>
+        <h1>🚌 I-TRANSPORT — Espace Étudiant</h1>
+        <button onclick="location.href='../php/logout.php'">🔒 Déconnexion</button>
+    </header>
+
+    <main>
+        <h2>Mes réservations</h2>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span id="totalReservations">0</span>
+                <p>Total réservations</p>
+            </div>
+            <div class="stat-card">
+                <span id="confirmedCount">0</span>
+                <p>Confirmées</p>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h3>➕ Nouvelle réservation</h3>
+            <div class="form-row">
+                <input type="text" id="origin"      placeholder="Origine">
+                <input type="text" id="destination" placeholder="Destination">
+                <input type="date" id="date">
+                <input type="time" id="time">
+            </div>
+            <button onclick="reserver()">Réserver</button>
+            <p id="formMsg"></p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Origine</th>
+                    <th>Destination</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody id="resaBody">
+                <tr><td colspan="6">Chargement...</td></tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script src="../js/student.js"></script>
+</body>
+</html>
