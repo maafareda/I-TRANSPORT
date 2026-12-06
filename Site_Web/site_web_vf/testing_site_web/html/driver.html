@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Chauffeur - I-TRANSPORT</title>
+    <link rel="stylesheet" href="../css/driver.css">
+</head>
+<body>
+
+    <header>
+        <h1>🚌 I-TRANSPORT — Espace Chauffeur</h1>
+        <button onclick="location.href='../php/logout.php'">🔒 Déconnexion</button>
+    </header>
+
+    <main>
+        <h2>Mes trajets</h2>
+
+        <div class="stats">
+            <div class="stat-card">
+                <span id="totalTrips">0</span>
+                <p>Trajets assignés</p>
+            </div>
+            <div class="stat-card">
+                <span id="inProgress">0</span>
+                <p>En cours</p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Départ</th>
+                    <th>Destination</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody id="tripsBody">
+                <tr><td colspan="4">Chargement...</td></tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script src="../js/driver.js"></script>
+</body>
+</html>
