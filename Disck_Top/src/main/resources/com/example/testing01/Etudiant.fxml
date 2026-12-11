@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="650" prefWidth="950" spacing="10" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.testing01.EtudiantController">
+   <padding><Insets topRightBottomLeft="15" /></padding>
+
+   <!-- ── En-tête ── -->
+   <HBox alignment="CENTER_LEFT" spacing="20">
+      <Label fx:id="welcomeLabel" text="Bienvenue" HBox.hgrow="ALWAYS">
+         <font><Font name="System Bold" size="18" /></font>
+      </Label>
+      <Button onAction="#seDeconnecter" prefHeight="35.0" prefWidth="129.0" style="-fx-background-color: #f44336; -fx-text-fill: white;                      -fx-padding: 8 16; -fx-font-size: 13px;" text="🚪 Déconnexion" />
+   </HBox>
+
+   <TabPane VBox.vgrow="ALWAYS">
+
+      <!--  Onglet 1 : Rechercher un trajet -->
+      <Tab closable="false" text="Rechercher un trajet">
+         <VBox spacing="12">
+            <padding><Insets top="10" /></padding>
+            <HBox alignment="CENTER_LEFT" spacing="20">
+               <Label style="-fx-font-weight: bold;" text="Type de trajet :" />
+               <RadioButton fx:id="rbAller" onAction="#changerTypeTrajet" text="🏠 Zone → EHEI (Aller)" />
+               <RadioButton fx:id="rbRetour" onAction="#changerTypeTrajet" text="🏫 EHEI → Zone (Retour)" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="10">
+               <Label prefWidth="100" text="Votre zone :" />
+               <ComboBox fx:id="cmbZone" prefWidth="220" promptText="Sélectionnez votre zone" />
+               <Button onAction="#rechercherTrajets" style="-fx-background-color: #2196F3; -fx-text-fill: white;                               -fx-padding: 6 12;" text="🔍 Rechercher" />
+            </HBox>
+            <TableView fx:id="tableTrajets" prefHeight="220" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colTrajId" prefWidth="50" text="ID" />
+                  <TableColumn fx:id="colTrajDep" prefWidth="150" text="Départ" />
+                  <TableColumn fx:id="colTrajDest" prefWidth="150" text="Destination" />
+                  <TableColumn fx:id="colTrajDist" prefWidth="100" text="Distance km" />
+                  <TableColumn fx:id="colTrajDuree" prefWidth="100" text="Durée" />
+                  <TableColumn fx:id="colTrajDispo" prefWidth="80" text="Disponible" />
+               </columns>
+            </TableView>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+               <Label text="Places :" />
+               <Spinner fx:id="spinnerPlaces" initialValue="1" max="10" min="1" prefWidth="80" />
+               <Label text="Paiement :" />
+               <ComboBox fx:id="cmbPaiement" prefWidth="130" />
+               <Button onAction="#reserverTrajet" style="-fx-background-color: #4CAF50; -fx-text-fill: white;                               -fx-font-size: 14px; -fx-padding: 8 16;" text="🎫 Réserver" />
+            </HBox>
+         </VBox>
+      </Tab>
+
+      <!--Onglet 2 : Mes réservations -->
+      <Tab closable="false" text="Mes réservations">
+         <VBox spacing="10">
+            <padding><Insets top="10" /></padding>
+            <TableView fx:id="tableMesReservations" prefHeight="400" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colResId" prefWidth="50" text="ID" />
+                  <TableColumn fx:id="colResDate" prefWidth="170" text="Date" />
+                  <TableColumn fx:id="colResPlaces" prefWidth="70" text="Places" />
+                  <TableColumn fx:id="colResStatut" prefWidth="110" text="Statut" />
+                  <TableColumn fx:id="colResMoyen" prefWidth="100" text="Paiement" />
+                  <TableColumn fx:id="colResMontant" prefWidth="80" text="Montant" />
+                  <TableColumn fx:id="colResTraj" prefWidth="80" text="Trajet ID" />
+               </columns>
+            </TableView>
+         </VBox>
+      </Tab>
+
+      <!-- Onglet 3 : Mon profil -->
+      <Tab closable="false" text="Mon profil">
+         <VBox spacing="12">
+            <padding><Insets left="20" top="15" /></padding>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+               <Label prefWidth="120" text="Nom :" />
+               <TextField fx:id="tfProfilNom" prefWidth="250" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+               <Label prefWidth="120" text="Prénom :" />
+               <TextField fx:id="tfProfilPrenom" prefWidth="250" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+               <Label prefWidth="120" text="Email :" />
+               <TextField fx:id="tfProfilEmail" prefWidth="250" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+               <Label prefWidth="120" text="Téléphone :" />
+               <TextField fx:id="tfProfilTel" prefWidth="250" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+               <Label prefWidth="120" text="Adresse :" />
+               <TextField fx:id="tfProfilAdresse" prefWidth="250" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+               <Label prefWidth="120" text="Filière :" />
+               <TextField fx:id="tfProfilFilier" prefWidth="250" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="15">
+               <Label prefWidth="120" text="Statut :" />
+               <Label fx:id="lblProfilStatut" />
+            </HBox>
+            <Button onAction="#sauvegarderProfil" style="-fx-background-color: #2196F3; -fx-text-fill: white;                            -fx-padding: 8 16;" text="💾 Sauvegarder" />
+         </VBox>
+      </Tab>
+
+   </TabPane>
+</VBox>
