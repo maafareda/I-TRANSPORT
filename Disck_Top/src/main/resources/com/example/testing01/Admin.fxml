@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox prefHeight="650" prefWidth="950" spacing="10" xmlns="http://javafx.com/javafx/17.0.2-ea" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.testing01.AdminController">
+    <padding><Insets topRightBottomLeft="15" /></padding>
+
+    <!-- ── En-tête ── -->
+    <HBox alignment="CENTER_LEFT" spacing="20">
+        <VBox spacing="4">
+            <Label text="Espace Administrateur">
+                <font><Font name="System Bold" size="20" /></font>
+            </Label>
+            <Label fx:id="lblAdminInfo" text="Connecté en tant que " />
+        </VBox>
+        <Button onAction="#seDeconnecter" prefHeight="35.0" prefWidth="120.0" style="-fx-background-color: #f44336; -fx-text-fill: white;                        -fx-padding: 8 16; -fx-font-size: 13px;" text="🚪 Déconnexion" />
+    </HBox>
+
+    <TabPane VBox.vgrow="ALWAYS">
+
+        <!--Onglet 1 : Gestion des trajets-->
+        <Tab closable="false" text="Gestion des trajets">
+            <VBox spacing="10">
+                <padding><Insets top="10" /></padding>
+                <HBox spacing="10">
+                    <TextField fx:id="tfLieuDep" promptText="Lieu de départ" />
+                    <TextField fx:id="tfDest" promptText="Destination" />
+                    <TextField fx:id="tfDistance" promptText="Distance (km)" />
+                    <TextField fx:id="tfDuree" promptText="Durée (HH:MM:SS)" />
+                    <Button onAction="#ajouterTrajet" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="➕ Ajouter" />
+                </HBox>
+                <TableView fx:id="tableTrajetsAdmin" prefHeight="300" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colTrajId" prefWidth="50" text="ID" />
+                        <TableColumn fx:id="colTrajDep" prefWidth="140" text="Départ" />
+                        <TableColumn fx:id="colTrajDest" prefWidth="140" text="Destination" />
+                        <TableColumn fx:id="colTrajDist" prefWidth="100" text="Distance km" />
+                        <TableColumn fx:id="colTrajDuree" prefWidth="100" text="Durée" />
+                        <TableColumn fx:id="colTrajDispo" prefWidth="80" text="Disponible" />
+                    </columns>
+                </TableView>
+                <Button onAction="#supprimerTrajet" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="🗑 Supprimer sélection" />
+            </VBox>
+        </Tab>
+
+        <!--Onglet 2 : Réservations en attente-->
+        <Tab closable="false" text="Réservations en attente">
+            <VBox spacing="10">
+                <padding><Insets top="10" /></padding>
+                <TableView fx:id="tableReservationsAdmin" prefHeight="350" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colResId" prefWidth="50" text="ID" />
+                        <TableColumn fx:id="colResDate" prefWidth="160" text="Date" />
+                        <TableColumn fx:id="colResPlaces" prefWidth="60" text="Places" />
+                        <TableColumn fx:id="colResStatut" prefWidth="100" text="Statut" />
+                        <TableColumn fx:id="colResMoyen" prefWidth="100" text="Paiement" />
+                        <TableColumn fx:id="colResMontant" prefWidth="80" text="Montant" />
+                        <TableColumn fx:id="colResEtu" prefWidth="90" text="Étudiant ID" />
+                        <TableColumn fx:id="colResTrajId" prefWidth="80" text="Trajet ID" />
+                    </columns>
+                </TableView>
+                <HBox spacing="10">
+                    <Button onAction="#validerReservation" style="-fx-background-color: #4CAF50; -fx-text-fill: white;" text="✅ Valider" />
+                    <Button onAction="#refuserReservation" style="-fx-background-color: #f44336; -fx-text-fill: white;" text="❌ Refuser" />
+                </HBox>
+            </VBox>
+        </Tab>
+
+        <!--Onglet 3 : Liste des étudiants-->
+        <Tab closable="false" text="Liste des étudiants">
+            <VBox spacing="10">
+                <padding><Insets top="10" /></padding>
+                <TableView fx:id="tableEtudiants" prefHeight="400" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colEtuId" prefWidth="50" text="ID" />
+                        <TableColumn fx:id="colEtuNom" prefWidth="130" text="Nom" />
+                        <TableColumn fx:id="colEtuPrenom" prefWidth="130" text="Prénom" />
+                        <TableColumn fx:id="colEtuEmail" prefWidth="200" text="Email" />
+                        <TableColumn fx:id="colEtuTel" prefWidth="120" text="Téléphone" />
+                        <TableColumn fx:id="colEtuStatut" prefWidth="80" text="Statut" />
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>
